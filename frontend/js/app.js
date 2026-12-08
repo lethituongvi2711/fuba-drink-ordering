@@ -1,0 +1,287 @@
+const API_BASE_URL = "http://127.0.0.1:5001";
+const SHIPPING_FEE = 15000;
+
+const CATEGORY_MAP = {
+  1: { name: "Trà sữa", icon: "🧋" },
+  2: { name: "Trà trái cây", icon: "🍑" },
+  3: { name: "Cà phê", icon: "☕" },
+  4: { name: "Đá xay", icon: "🍧" },
+};
+
+// Dữ liệu dự phòng chuẩn theo schema của Backend (chạy mượt ngay cả khi chưa bật Flask)
+const FALLBACK_DRINKS = [
+  {
+    id: 1,
+    name: "Trà Sữa Trân Châu Hoàng Gia",
+    category_id: 1,
+    category: "Trà sữa",
+    price: 35000,
+    icon: "🧋",
+    description: "Trà đen đậm vị kết hợp sữa tươi và trân châu dai giòn.",
+  },
+  {
+    id: 2,
+    name: "Cà Phê Sữa Đá Sài Gòn",
+    category_id: 3,
+    category: "Cà phê",
+    price: 25000,
+    icon: "☕",
+    description: "Cà phê phin truyền thống thơm lừng hòa quyện sữa đặc ngọt ngào.",
+  },
+  {
+    id: 3,
+    name: "Trà Đào Cam Sả",
+    category_id: 2,
+    category: "Trà trái cây",
+    price: 32000,
+    icon: "🍑",
+    description: "Trà thanh mát kết hợp đào miếng giòn tan và hương sả dễ chịu.",
+  },
+  {
+    id: 4,
+    name: "Matcha Cookie Đá Xay",
+    category_id: 4,
+    category: "Đá xay",
+    price: 40000,
+    icon: "🍧",
+    description: "Bột matcha Nhật Bản nguyên chất xay mịn cùng bánh quy thơm béo.",
+  },
+];
+
+let allDrinks = [];
+let selectedCategory = "all";
+let searchKeyword = "";
+
+function formatVND(amount) {
+  return `${Number(amount).toLocaleString("vi-VN")} đ`;
+}
+
+function normalizeDrink(drink) {
+  const catInfo = CATEGORY_MAP[drink.category_id] || { name: drink.category || "Đồ uống", icon: "🥤" };
+  return {
+    id: drink.id,
+    name: drink.name,
+    category_id: drink.category_id || 1,
+    category: drink.category || catInfo.name,
+    price: drink.price,
+    icon: drink.icon || catInfo.icon,
+    description: drink.description || "Thức uống pha chế tươi mới mỗi ngày tại Fuba Drink.",
+  };
+}
+
+// ================= 1. LOGIC TRANG MENU (menu.html) =================
+async function initMenuPage() {
+  const drinkGrid = document.getElementById("drink-grid");
+  if (!drinkGrid) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/drinks`);
+    if (!response.ok) throw new Error("API không phản hồi");
+    const data = await response.json();
+    allDrinks = data.map(normalizeDrink);
+  } catch (error) {
+    console.warn("Dùng dữ liệu mẫu dự phòng do Backend chưa chạy:", error);
+    allDrinks = FALLBACK_DRINKS;
+  }
+
+  setupFilterAndSearch();
+  renderFilteredDrinks();
+}
+
+function setupFilterAndSearch() {
+  const searchInput = document.getElementById("search-input");
+  if (searchInput) {
+    searchInput.addEventListener("input", (e) => {
+      searchKeyword = e.target.value.trim().toLowerCase();
+      renderFilteredDrinks();
+    });
+  }
+
+  const categoryButtons = document.querySelectorAll(".category-btn");
+  categoryButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      categoryButtons.forEach((b) => {
+        b.className = "category-btn bg-white text-gray-600 hover:bg-amber-50 px-5 py-2.5 rounded-full font-medium border border-gray-200 shadow-sm transition whitespace-nowrap";
+      });
+      btn.className = "category-btn bg-amber-600 text-white px-5 py-2.5 rounded-full font-medium shadow-sm transition whitespace-nowrap";
+
+      selectedCategory = btn.dataset.category || "all";
+      renderFilteredDrinks();
+    });
+  });
+}
+
+function renderFilteredDrinks() {
+  const drinkGrid = document.getElementById("drink-grid");
+  if (!drinkGrid) return;
+
+  const filtered = allDrinks.filter((drink) => {
+    const matchCategory = selectedCategory === "all" || drink.category === selectedCategory;
+    const matchSearch = !searchKeyword || drink.name.toLowerCase().includes(searchKeyword);
+    return matchCategory && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    drinkGrid.innerHTML = `
+      <div class="col-span-full text-center py-12 text-gray-500">
+        Không tìm thấy món nước nào phù hợp với lựa chọn của bạn.
+      </div>
+    `;
+    return;
+  }
+
+  drinkGrid.innerHTML = filtered.map((drink) => `
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition flex flex-col justify-between">
+      <div>
+        <div class="h-48 bg-amber-100 flex items-center justify-center text-5xl">${drink.icon}</div>
+        <div class="p-5 pb-0">
+          <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">${drink.category}</span>
+          <h3 class="font-bold text-lg text-gray-900 mt-2">${drink.name}</h3>
+          <p class="text-gray-500 text-sm mt-1">${drink.description}</p>
+        </div>
+      </div>
+      <div class="p-5 pt-4 flex justify-between items-center">
+        <span class="text-amber-600 font-bold text-lg">${formatVND(drink.price)}</span>
+        <button onclick="handleAddToCart(${drink.id})" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
+          Chọn mua
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ================= 2. LOGIC GIỎ HÀNG (localStorage) =================
+function getCart() {
+  return JSON.parse(localStorage.getItem("fuba_cart")) || [];
+}
+
+function saveCart(cart) {
+  localStorage.setItem("fuba_cart", JSON.stringify(cart));
+  updateCartBadge();
+}
+
+function handleAddToCart(drinkId) {
+  const drink = allDrinks.find((d) => d.id === drinkId);
+  if (!drink) return;
+
+  const cart = getCart();
+  const existing = cart.find((item) => item.id === drink.id);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      id: drink.id,
+      name: drink.name,
+      price: drink.price,
+      icon: drink.icon,
+      note: "Size: M | Đường 100%, Đá 100%",
+      quantity: 1,
+    });
+  }
+
+  saveCart(cart);
+  showToast(`Đã thêm "${drink.name}" vào giỏ hàng!`);
+}
+
+function changeQuantity(drinkId, delta) {
+  let cart = getCart();
+  const item = cart.find((i) => i.id === drinkId);
+  if (!item) return;
+
+  item.quantity += delta;
+  if (item.quantity <= 0) {
+    cart = cart.filter((i) => i.id !== drinkId);
+  }
+
+  saveCart(cart);
+  renderCartPage();
+}
+
+function removeCartItem(drinkId) {
+  const cart = getCart().filter((i) => i.id !== drinkId);
+  saveCart(cart);
+  renderCartPage();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById("cart-count");
+  if (!badge) return;
+  const totalQty = getCart().reduce((sum, item) => sum + item.quantity, 0);
+  badge.textContent = totalQty;
+}
+
+function showToast(message) {
+  let toast = document.getElementById("fuba-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "fuba-toast";
+    toast.className = "fixed bottom-5 right-5 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium z-50 transition-opacity duration-300";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = `✅ ${message}`;
+  toast.style.opacity = "1";
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => {
+    toast.style.opacity = "0";
+  }, 2200);
+}
+
+// ================= 3. HIỂN THỊ TRANG GIỎ HÀNG (cart.html) =================
+function renderCartPage() {
+  const cartListEl = document.getElementById("cart-items-list");
+  const subtotalEl = document.getElementById("cart-subtotal");
+  const shippingEl = document.getElementById("cart-shipping");
+  const totalEl = document.getElementById("cart-total");
+
+  if (!cartListEl) return;
+
+  const cart = getCart();
+  if (cart.length === 0) {
+    cartListEl.innerHTML = `
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 text-center">
+        <p class="text-gray-500 mb-4">Giỏ hàng của bạn đang trống.</p>
+        <a href="menu.html" class="inline-block bg-amber-500 hover:bg-amber-600 text-white px-6 py-2.5 rounded-xl font-medium transition">
+          Quay lại chọn món
+        </a>
+      </div>
+    `;
+    if (subtotalEl) subtotalEl.textContent = "0 đ";
+    if (shippingEl) shippingEl.textContent = "0 đ";
+    if (totalEl) totalEl.textContent = "0 đ";
+    return;
+  }
+
+  let subtotal = 0;
+  cartListEl.innerHTML = cart.map((item) => {
+    subtotal += item.price * item.quantity;
+    return `
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between gap-4">
+        <div class="flex items-center space-x-4">
+          <div class="w-16 h-16 bg-amber-100 rounded-xl flex items-center justify-center text-2xl shrink-0">${item.icon || "🧋"}</div>
+          <div>
+            <h3 class="font-bold text-gray-900">${item.name}</h3>
+            <p class="text-sm text-gray-500">${item.note || "Size: M"}</p>
+            <p class="text-amber-600 font-bold mt-1">${formatVND(item.price)}</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="changeQuantity(${item.id}, -1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-amber-100 text-gray-600 font-bold transition">-</button>
+          <span class="font-semibold px-2">${item.quantity}</span>
+          <button onclick="changeQuantity(${item.id}, 1)" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-amber-100 text-gray-600 font-bold transition">+</button>
+          <button onclick="removeCartItem(${item.id})" title="Xóa món" class="ml-2 text-gray-400 hover:text-red-500 px-2 py-1 text-sm font-semibold transition">✕</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  if (subtotalEl) subtotalEl.textContent = formatVND(subtotal);
+  if (shippingEl) shippingEl.textContent = formatVND(SHIPPING_FEE);
+  if (totalEl) totalEl.textContent = formatVND(subtotal + SHIPPING_FEE);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateCartBadge();
+  initMenuPage();
+  renderCartPage();
+});
