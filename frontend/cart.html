@@ -34,26 +34,7 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             
             <!-- DANH SÁCH MÓN TRONG GIỎ -->
-            <div class="md:col-span-2 space-y-4">
-                
-                <!-- Item trong giỏ -->
-                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
-                    <div class="flex items-center space-x-4">
-                        <div class="w-16 h-16 bg-amber-100 rounded-xl flex items-center justify-center text-2xl">🧋</div>
-                        <div>
-                            <h3 class="font-bold text-gray-900">Trà Sữa Trân Châu Hoàng Gia</h3>
-                            <p class="text-sm text-gray-500">Size: L | Topping: Trân châu trắng, Pudding</p>
-                            <p class="text-amber-600 font-bold mt-1">45.000 đ</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center space-x-2">
-                        <button class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-amber-100 text-gray-600 font-bold transition">-</button>
-                        <span class="font-semibold px-2">1</span>
-                        <button class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-amber-100 text-gray-600 font-bold transition">+</button>
-                    </div>
-                </div>
-
-            </div>
+            <div id="cart-items-list" class="md:col-span-2 space-y-4"></div>
 
             <!-- TỔNG TIỀN & THANH TOÁN -->
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit">
@@ -61,24 +42,25 @@
                 <div class="space-y-2 text-sm text-gray-600 border-b border-gray-100 pb-4 mb-4">
                     <div class="flex justify-between">
                         <span>Tạm tính</span>
-                        <span class="font-semibold text-gray-900">45.000 đ</span>
+                        <span id="cart-subtotal" class="font-semibold text-gray-900">0 đ</span>
                     </div>
                     <div class="flex justify-between">
                         <span>Phí giao hàng</span>
-                        <span class="font-semibold text-gray-900">15.000 đ</span>
+                        <span id="cart-shipping" class="font-semibold text-gray-900">0 đ</span>
                     </div>
                 </div>
                 <div class="flex justify-between text-base font-bold text-gray-900 mb-6">
                     <span>Tổng cộng</span>
-                    <span class="text-amber-600 text-xl">60.000 đ</span>
+                    <span id="cart-total" class="text-amber-600 text-xl">0 đ</span>
                 </div>
-                <button class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl font-bold transition shadow-sm">
+                <a href="checkout.html" class="block text-center w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-xl font-bold transition shadow-sm">
                     Tiến hành đặt đơn
-                </button>
+                </a>
             </div>
 
         </div>
     </main>
 
+    <script src="js/app.js"></script>
 </body>
 </html>
