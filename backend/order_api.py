@@ -5,6 +5,12 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+try:
+    from backend.store_extensions import init_extensions_db, register_extension_routes
+except ImportError:
+    from store_extensions import init_extensions_db, register_extension_routes
+
+
 BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "fuba_orders.db"
 
@@ -218,6 +224,12 @@ def get_order_status(order_id):
 
 
 init_db()
+
+
+
+
+init_extensions_db(DB_PATH)
+register_extension_routes(app, get_conn)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
