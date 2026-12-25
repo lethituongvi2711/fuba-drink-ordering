@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuba Drink Ordering — Hub</title>
+  <style>
+    :root {
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --text: #2b241f;
+      --muted: #6e6259;
+      --accent: #d97742;
+      --border: #eadfd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 36px 20px;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+    }
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    a.card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .title {
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Fuba Drink Ordering</h1>
+    <p>Chọn nhanh màn hình cần kiểm tra (cần bật sẵn menu_api :5000 và order_api :5001).</p>
+    <div class="grid">
+      <a class="card" href="./menu.html">
+        <div class="title">Thực đơn (menu.html)</div>
+        <div class="desc">Xem món và thêm vào giỏ hàng</div>
+      </a>
+      <a class="card" href="./cart.html">
+        <div class="title">Giỏ hàng (cart.html)</div>
+        <div class="desc">Chỉnh số lượng và tạm tính</div>
+      </a>
+      <a class="card" href="./checkout.html">
+        <div class="title">Thanh toán (checkout.html)</div>
+        <div class="desc">Tạo đơn hàng mới</div>
+      </a>
+      <a class="card" href="./order-status.html">
+        <div class="title">Trạng thái đơn (order-status.html)</div>
+        <div class="desc">Theo dõi tiến trình đơn theo ID</div>
+      </a>
+      <a class="card" href="./order-history.html">
+        <div class="title">Lịch sử đơn (order-history.html)</div>
+        <div class="desc">Danh sách đơn đã đặt</div>
+      </a>
+      <a class="card" href="./counter-orders.html">
+        <div class="title">Quầy xử lý (counter-orders.html)</div>
+        <div class="desc">Vận hành và cập nhật đơn tại quầy</div>
+      </a>
+      <a class="card" href="./admin-menu.html">
+        <div class="title">Quản trị món (admin-menu.html)</div>
+        <div class="desc">Quản lý danh mục và thực đơn</div>
+      </a>
+    </div>
+  </div>
+</body>
+</html>
