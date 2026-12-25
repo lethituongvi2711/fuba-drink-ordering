@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh toán - Fuba Drink Ordering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 min-h-screen font-sans">
+  <header class="bg-amber-800 text-white p-4 shadow">
+    <div class="max-w-4xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">FUBA DRINK - Thanh Toán</h1>
+      <a href="cart.html" class="text-sm underline hover:text-amber-200">← Quay lại Giỏ hàng</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Thông tin giao hàng -->
+    <section class="bg-white p-6 rounded-xl shadow">
+      <h2 class="text-lg font-semibold text-amber-900 mb-4">1. Thông tin nhận hàng</h2>
+      <form id="checkoutForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Họ và tên người nhận</label>
+          <input type="text" required placeholder="Nguyễn Văn A" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Số điện thoại</label>
+          <input type="tel" required placeholder="0905123456" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Địa chỉ giao hàng</label>
+          <input type="text" required placeholder="123 Lê Lợi, TP. Huế" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700">Ghi chú đơn hàng</label>
+          <textarea rows="2" placeholder="Giao giờ hành chính, ít đá..." class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600"></textarea>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phương thức thanh toán</label>
+          <select class="w-full border rounded-lg p-2.5 bg-white">
+            <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+            <option value="BANK">Chuyển khoản ngân hàng / QR Pay</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 rounded-lg transition">
+          Xác nhận đặt đơn
+        </button>
+      </form>
+    </section>
+
+    <!-- Tóm tắt đơn hàng -->
+    <section class="bg-white p-6 rounded-xl shadow h-fit">
+      <h2 class="text-lg font-semibold text-amber-900 mb-4">2. Tóm tắt đơn hàng</h2>
+      <div class="divide-y text-sm">
+        <div class="py-3 flex justify-between">
+          <div>
+            <p class="font-medium">Trà sữa Trân châu Đường đen (L)</p>
+            <p class="text-gray-500">70% đá, 50% đường, +Pudding trứng (x1)</p>
+          </div>
+          <span class="font-semibold">52.000đ</span>
+        </div>
+        <div class="py-3 flex justify-between text-gray-600">
+          <span>Phí vận chuyển</span>
+          <span>15.000đ</span>
+        </div>
+        <div class="py-3 flex justify-between text-base font-bold text-amber-900">
+          <span>Tổng cộng</span>
+          <span>67.000đ</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      window.location.href = 'order-status.html?orderId=ORD-20261208-01';
+    });
+  </script>
+</body>
+</html>
