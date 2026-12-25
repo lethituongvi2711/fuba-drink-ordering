@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theo dõi đơn hàng - Fuba Drink Ordering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-amber-50 min-h-screen font-sans">
+  <header class="bg-amber-800 text-white p-4 shadow">
+    <div class="max-w-3xl mx-auto flex justify-between items-center">
+      <h1 class="text-xl font-bold">FUBA DRINK - Theo Dõi Đơn Hàng</h1>
+      <a href="menu.html" class="text-sm underline hover:text-amber-200">Tiếp tục đặt món</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto p-6">
+    <div class="bg-white p-6 rounded-xl shadow space-y-6">
+      <div class="flex flex-wrap justify-between items-center border-b pb-4">
+        <div>
+          <p class="text-sm text-gray-500">Mã đơn hàng</p>
+          <p id="orderCode" class="text-lg font-bold text-amber-900">ORD-20261208-01</p>
+        </div>
+        <span class="px-3 py-1 rounded-full text-sm font-medium bg-yellow-100 text-yellow-800">
+          Đang pha chế (PREPARING)
+        </span>
+      </div>
+
+      <!-- Tiến trình trạng thái -->
+      <div class="space-y-4">
+        <h2 class="font-semibold text-gray-800">Trạng thái xử lý</h2>
+        <ol class="relative border-l-2 border-amber-600 ml-3 space-y-6">
+          <li class="ml-6">
+            <span class="absolute -left-2.5 w-5 h-5 bg-amber-600 rounded-full ring-4 ring-white"></span>
+            <h3 class="font-semibold text-amber-900">1. Đã tiếp nhận đơn hàng (PENDING)</h3>
+            <p class="text-sm text-gray-500">Hệ thống đã ghi nhận đơn đặt hàng của bạn.</p>
+          </li>
+          <li class="ml-6">
+            <span class="absolute -left-2.5 w-5 h-5 bg-amber-600 rounded-full ring-4 ring-white animate-pulse"></span>
+            <h3 class="font-semibold text-amber-900">2. Quán đang pha chế (PREPARING)</h3>
+            <p class="text-sm text-gray-500">Nhân viên đang chuẩn bị đồ uống và đóng gói.</p>
+          </li>
+          <li class="ml-6 opacity-50">
+            <span class="absolute -left-2.5 w-5 h-5 bg-gray-400 rounded-full ring-4 ring-white"></span>
+            <h3 class="font-semibold text-gray-700">3. Đang giao hàng (DELIVERING)</h3>
+            <p class="text-sm text-gray-500">Tài xế đang trên đường giao đến địa chỉ của bạn.</p>
+          </li>
+          <li class="ml-6 opacity-50">
+            <span class="absolute -left-2.5 w-5 h-5 bg-gray-400 rounded-full ring-4 ring-white"></span>
+            <h3 class="font-semibold text-gray-700">4. Giao hàng thành công (COMPLETED)</h3>
+            <p class="text-sm text-gray-500">Chúc bạn ngon miệng cùng Fuba Drink!</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('orderId')) {
+      document.getElementById('orderCode').textContent = params.get('orderId');
+    }
+  </script>
+</body>
+</html>
