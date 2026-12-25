@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>In phiếu pha chế - FUBA-12</title>
+    <style>
+        :root {
+            --slip-width: 80mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+        .toolbar {
+            max-width: 640px;
+            margin: 0 auto 16px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .toolbar-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        button,
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #d97706;
+            border-color: #d97706;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .slip {
+            width: var(--slip-width);
+            margin: 0 auto;
+            background: #fff;
+            padding: 12px;
+            border: 1px dashed #9ca3af;
+        }
+
+        .slip-header {
+            text-align: center;
+            border-bottom: 1px dashed #374151;
+            padding-bottom: 8px;
+        }
+
+        .slip-header h1 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .meta {
+            font-size: 12px;
+            margin: 8px 0;
+            display: grid;
+            gap: 4px;
+        }
+
+        .item {
+            border-top: 1px dashed #9ca3af;
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-sub {
+            font-size: 12px;
+            color: #374151;
+            margin-top: 2px;
+        }
+
+        .note {
+            margin-top: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .slip-footer {
+            border-top: 1px dashed #374151;
+            margin-top: 8px;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .toolbar {
+                display: none !important;
+            }
+
+            .slip {
+                width: var(--slip-width);
+                border: none;
+                padding: 0;
+                margin: 0;
+                break-inside: avoid;
+            }
+
+            @page {
+                margin: 4mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <label for="paperSize">Khổ giấy:</label>
+            <select id="paperSize" onchange="setPaperSize(this.value)">
+                <option value="80mm" selected>80mm (Hóa đơn)</option>
+                <option value="58mm">58mm (Tem/Nhiệt nhỏ)</option>
+            </select>
+        </div>
+        <div class="toolbar-group">
+            <button onclick="history.back()">Quay lại</button>
+            <button class="btn-primary" onclick="window.print()">In phiếu</button>
+        </div>
+    </div>
+
+    <main class="slip" id="slipContainer"></main>
+
+    <script>
+        const sampleOrder = {
+            code: "FB-20261225-014",
+            createdAt: "25/12/2026 17:05",
+            items: [
+                {
+                    name: "Trà sữa Fuba truyền thống",
+                    qty: 2,
+                    size: "L",
+                    ice: "70% đá",
+                    sugar: "50% đường",
+                    toppings: ["Trân châu đen", "Kem cheese"],
+                    note: "Ít đá riêng 1 ly"
+                },
+                {
+                    name: "Matcha latte",
+                    qty: 1,
+                    size: "M",
+                    ice: "Không đá",
+                    sugar: "30% đường",
+                    toppings: ["Thạch phô mai"],
+                    note: ""
+                }
+            ]
+        };
+
+        function setPaperSize(size) {
+            document.documentElement.style.setProperty("--slip-width", size);
+        }
+
+        function getOrderData() {
+            const raw = localStorage.getItem("fuba_print_order");
+            if (!raw) return sampleOrder;
+            try {
+                const parsed = JSON.parse(raw);
+                return parsed && Array.isArray(parsed.items) ? parsed : sampleOrder;
+            } catch {
+                return sampleOrder;
+            }
+        }
+
+        function renderSlip(order) {
+            const itemsHtml = order.items.map((item, idx) => {
+                const toppingsText = item.toppings && item.toppings.length
+                    ? `Topping: ${item.toppings.join(", ")}`
+                    : "Topping: Không";
+                const noteHtml = item.note
+                    ? `<div class="note">Ghi chú: ${item.note}</div>`
+                    : "";
+                return `
+          <div class="item">
+            <div class="item-title">
+              <span>${idx + 1}. ${item.name}</span>
+              <span>x${item.qty}</span>
+            </div>
+            <div class="item-sub">Size: ${item.size} | Đá: ${item.ice} | Đường: ${item.sugar}</div>
+            <div class="item-sub">${toppingsText}</div>
+            ${noteHtml}
+          </div>
+        `;
+            }).join("");
+
+            document.getElementById("slipContainer").innerHTML = `
+        <div class="slip-header">
+          <h1>FUBA - PHIẾU PHA CHẾ</h1>
+          <div class="item-sub">Barista / Sticker Summary</div>
+        </div>
+        <div class="meta">
+          <div><strong>Mã đơn:</strong> ${order.code}</div>
+          <div><strong>Thời gian:</strong> ${order.createdAt}</div>
+        </div>
+        ${itemsHtml}
+        <div class="slip-footer">Kiểm tra đủ size, đá, đường & topping trước khi giao</div>
+      `;
+        }
+
+        renderSlip(getOrderData());
+    </script>
+</body>
+
+</html>
