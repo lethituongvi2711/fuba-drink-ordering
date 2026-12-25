@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>FUBA-13 | Quản lý thực đơn</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 860px; margin: 32px auto; padding: 0 16px; }
+    form { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    input, select, button { padding: 8px 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+  </style>
+</head>
+<body>
+  <h2>Quản lý thực đơn cơ bản (FUBA-13)</h2>
+
+  <form id="drink-form">
+    <input type="hidden" id="drink-id" />
+    <input type="text" id="name" placeholder="Tên món" required />
+    <input type="number" id="price" placeholder="Giá (VNĐ)" min="0" required />
+    <select id="category_id" required></select>
+    <button type="submit" id="submit-btn">Thêm món</button>
+    <button type="button" id="cancel-btn" style="display:none;">Hủy sửa</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Tên món</th>
+        <th>Giá</th>
+        <th>Danh mục</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody id="drink-tbody"></tbody>
+  </table>
+
+  <script>
+    const BASE = "http://127.0.0.1:5000/api";
+    const tbody = document.getElementById("drink-tbody");
+    const form = document.getElementById("drink-form");
+    const idInput = document.getElementById("drink-id");
+    const nameInput = document.getElementById("name");
+    const priceInput = document.getElementById("price");
+    const catSelect = document.getElementById("category_id");
+    const submitBtn = document.getElementById("submit-btn");
+    const cancelBtn = document.getElementById("cancel-btn");
+
+    let categoryMap = {};
+
+    async function loadCategories() {
+      const res = await fetch(`${BASE}/categories`);
+      const cats = await res.json();
+      categoryMap = Object.fromEntries(cats.map(c => [c.id, c.name]));
+      catSelect.innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+    }
+
+    async function loadDrinks() {
+      const res = await fetch(`${BASE}/drinks`);
+      const drinks = await res.json();
+      tbody.innerHTML = drinks.map(d => `
+        <tr>
+          <td>${d.id}</td>
+          <td>${d.name}</td>
+          <td>${Number(d.price).toLocaleString("vi-VN")}đ</td>
+          <td>${categoryMap[d.category_id] || d.category_id}</td>
+          <td>
+            <button onclick="startEdit(${d.id}, '${encodeURIComponent(d.name)}', ${d.price}, ${d.category_id})">Sửa</button>
+            <button onclick="deleteDrink(${d.id})">Xóa</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.startEdit = (id, nameEnc, price, catId) => {
+      idInput.value = id;
+      nameInput.value = decodeURIComponent(nameEnc);
+      priceInput.value = price;
+      catSelect.value = catId;
+      submitBtn.textContent = "Cập nhật";
+      cancelBtn.style.display = "inline-block";
+    };
+
+    cancelBtn.onclick = () => {
+      form.reset();
+      idInput.value = "";
+      submitBtn.textContent = "Thêm món";
+      cancelBtn.style.display = "none";
+    };
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const payload = {
+        name: nameInput.value.trim(),
+        price: Number(priceInput.value),
+        category_id: Number(catSelect.value)
+      };
+      const id = idInput.value;
+      const url = id ? `${BASE}/drinks/${id}` : `${BASE}/drinks`;
+      const method = id ? "PUT" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        cancelBtn.onclick();
+        await loadDrinks();
+      } else {
+        alert("Lỗi khi lưu món");
+      }
+    };
+
+    window.deleteDrink = async (id) => {
+      if (!confirm("Xóa món này?")) return;
+      const res = await fetch(`${BASE}/drinks/${id}`, { method: "DELETE" });
+      if (res.ok) await loadDrinks();
+    };
+
+    (async () => {
+      await loadCategories();
+      await loadDrinks();
+    })();
+  </script>
+</body>
+</html>
