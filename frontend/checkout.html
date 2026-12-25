@@ -21,11 +21,11 @@
       <form id="checkoutForm" class="space-y-4">
         <div>
           <label class="block text-sm font-medium text-gray-700">Họ và tên người nhận</label>
-          <input type="text" required placeholder="Nguyễn Văn A" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
+          <input id="customerName" type="text" required placeholder="Nguyễn Văn A" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700">Số điện thoại</label>
-          <input type="tel" required placeholder="0905123456" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
+          <input id="phoneNumber" type="tel" required placeholder="0905123456" class="mt-1 w-full border rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-amber-600">
         </div>
         <div>
           <label class="block text-sm font-medium text-gray-700">Địa chỉ giao hàng</label>
@@ -42,6 +42,17 @@
             <option value="BANK">Chuyển khoản ngân hàng / QR Pay</option>
           </select>
         </div>
+    <div id="voucherBox" class="space-y-2 border rounded-lg p-3 bg-amber-50/60">
+      <div class="flex gap-2">
+        <input id="voucherInput" type="text" placeholder="Mã giảm giá (vd: FUBA10, GIAM20K)" class="flex-1 border rounded-lg px-3 py-2 bg-white">
+        <button type="button" id="applyVoucherBtn" class="bg-amber-700 hover:bg-amber-800 text-white px-4 py-2 rounded-lg">Áp dụng</button>
+      </div>
+      <p id="voucherMsg" class="text-sm text-stone-600"></p>
+      <div class="text-sm flex justify-between"><span>Tạm tính:</span><strong id="checkoutSubtotal">100.000đ</strong></div>
+      <div class="text-sm flex justify-between"><span>Giảm giá:</span><strong id="checkoutDiscount">0đ</strong></div>
+      <div class="text-sm flex justify-between"><span>Thành tiền:</span><strong id="checkoutTotal">100.000đ</strong></div>
+    </div>
+
         <button type="submit" class="w-full bg-amber-700 hover:bg-amber-800 text-white font-semibold py-3 rounded-lg transition">
           Xác nhận đặt đơn
         </button>
@@ -71,11 +82,96 @@
     </section>
   </main>
 
-  <script>
-    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      window.location.href = 'order-status.html?orderId=ORD-20261208-01';
+    <script>
+    const ORDER_API = 'http://127.0.0.1:5001';
+    let appliedVoucher = null;
+
+    function getCartItems() {
+      const raw = localStorage.getItem('fuba_cart') || localStorage.getItem('cart');
+      if (!raw) return [];
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getCartSubtotal() {
+      const items = getCartItems();
+      if (!items.length) return 100000;
+      return items.reduce((sum, i) => sum + Number(i.price || i.base_price || 0) * Number(i.quantity || 1), 0);
+    }
+
+    function renderTotals() {
+      const subtotal = getCartSubtotal();
+      const discount = appliedVoucher ? Number(appliedVoucher.discount_amount || 0) : 0;
+      const total = appliedVoucher ? Number(appliedVoucher.total_price ?? Math.max(0, subtotal - discount)) : subtotal;
+      document.getElementById('checkoutSubtotal').textContent = `${subtotal.toLocaleString('vi-VN')}đ`;
+      document.getElementById('checkoutDiscount').textContent = `-${discount.toLocaleString('vi-VN')}đ`;
+      document.getElementById('checkoutTotal').textContent = `${total.toLocaleString('vi-VN')}đ`;
+    }
+
+    document.getElementById('applyVoucherBtn').addEventListener('click', async () => {
+      const code = document.getElementById('voucherInput').value.trim().toUpperCase();
+      const msg = document.getElementById('voucherMsg');
+      const subtotal = getCartSubtotal();
+      if (!code) {
+        appliedVoucher = null;
+        msg.textContent = 'Đã bỏ mã giảm giá.';
+        renderTotals();
+        return;
+      }
+      try {
+        const res = await fetch(`${ORDER_API}/api/vouchers/validate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, subtotal })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.valid) {
+          appliedVoucher = null;
+          msg.textContent = data.error || 'Mã không hợp lệ.';
+        } else {
+          appliedVoucher = data;
+          msg.textContent = `Đã áp dụng ${data.voucher_code}.`;
+        }
+      } catch {
+        msg.textContent = 'Không gọi được API voucher trên cổng 5001.';
+      }
+      renderTotals();
     });
+
+    document.getElementById('checkoutForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const subtotal = getCartSubtotal();
+      const payload = {
+        customer_name: document.getElementById('customerName')?.value.trim() || 'Khách vãng lai',
+        phone_number: document.getElementById('phoneNumber')?.value.trim() || '',
+        items: getCartItems(),
+        subtotal,
+        total_price: subtotal,
+        voucher_code: appliedVoucher ? appliedVoucher.voucher_code : null
+      };
+      try {
+        const res = await fetch(`${ORDER_API}/api/orders`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.order) {
+          localStorage.setItem('last_order_id', String(data.order.order_id));
+          window.location.href = `order-history.html?orderId=${data.order.order_id}`;
+          return;
+        }
+        alert(data.error || 'Không tạo được đơn hàng.');
+      } catch {
+        window.location.href = 'order-status.html?orderId=ORD-20261208-01';
+      }
+    });
+
+    renderTotals();
   </script>
 </body>
 </html>

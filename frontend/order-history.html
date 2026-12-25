@@ -96,6 +96,39 @@
         <td><span class="status ${o.cls}">${o.status}</span></td>
       </tr>
     `).join('');
+  
+    const ORDER_API = 'http://127.0.0.1:5001';
+    const activeOrderId = new URLSearchParams(window.location.search).get('orderId') || localStorage.getItem('last_order_id');
+    (async function hydrateHistory() {
+      if (!activeOrderId || !/^\d+$/.test(activeOrderId)) return;
+      try {
+        const res = await fetch(`${ORDER_API}/api/orders/${activeOrderId}`);
+        if (!res.ok) return;
+        const order = await res.json();
+        const subtotal = Number(order.subtotal ?? order.total_price ?? 0);
+        const discount = Number(order.discount_amount ?? 0);
+        const total = Number(order.total_price ?? Math.max(0, subtotal - discount));
+        const subEl = document.getElementById('subtotal');
+        const totEl = document.getElementById('total');
+        const bodyEl = document.getElementById('historyBody');
+        if (subEl) subEl.textContent = formatVND(subtotal);
+        if (totEl) totEl.textContent = formatVND(total);
+        if (bodyEl) {
+          const itemSummary = Array.isArray(order.items) && order.items.length
+            ? order.items.map(i => `${i.name || i.drink_name || 'Món'} (x${i.quantity || 1})`).join(', ')
+            : 'Đơn đặt từ checkout';
+          const row = `<tr>
+            <td>#${order.order_id}${order.voucher_code ? ` (${order.voucher_code})` : ''}</td>
+            <td>${(order.created_at || '').slice(0, 16) || 'Vừa xong'}</td>
+            <td>${itemSummary}</td>
+            <td>${formatVND(total)}</td>
+            <td><span class="status pending">${order.status || 'Đang chờ xác nhận'}</span></td>
+          </tr>`;
+          bodyEl.innerHTML = row + bodyEl.innerHTML;
+        }
+      } catch {}
+    })();
+
   </script>
 </body>
 </html>
