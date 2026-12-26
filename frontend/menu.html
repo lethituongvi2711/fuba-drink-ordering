@@ -54,6 +54,39 @@
     }
   }
 </style>
+<style id="fuba-vibrant-bg">
+  body {
+    background-color: #fffbf2;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(254, 215, 170, 0.72) 0%, transparent 46%),
+      radial-gradient(circle at 88% 88%, rgba(253, 230, 138, 0.65) 0%, transparent 48%),
+      radial-gradient(circle at 82% 14%, rgba(251, 146, 60, 0.16) 0%, transparent 40%),
+      linear-gradient(160deg, #fffbf2 0%, #fff7ed 52%, #fef3c7 100%);
+    background-attachment: fixed;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image: radial-gradient(rgba(180, 83, 9, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.85), transparent 85%);
+  }
+
+  .card, .fuba-card, .hub-link {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body { background-attachment: scroll; }
+  }
+</style>
+
 </head>
 <body class="text-gray-800">
 
