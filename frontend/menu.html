@@ -62,7 +62,7 @@
         <p>&copy; 2026 Fuba Drink Ordering System - Sprint 2 (Task FUBA-28)</p>
     </footer>
 
-    <script src="js/app.js"></script>
+    <script src="js/app.js?v=7menu"></script>
 <script>
 (function () {
   const PLACEHOLDER = "assets/images/menu/placeholder-drink.svg";
@@ -79,12 +79,15 @@
     return PLACEHOLDER;
   };
   document.addEventListener("error", function (e) {
-    const el = e.target;
-    if (el && el.tagName === "IMG" && !el.dataset.fubaFallback) {
+  const el = e.target;
+  if (el && el.tagName === "IMG" && !el.dataset.fubaFallback) {
+    const cur = el.getAttribute("src") || "";
+    if (!cur.includes("placeholder-drink.svg")) {
       el.dataset.fubaFallback = "1";
       el.src = PLACEHOLDER;
     }
-  }, true);
+  }
+}, true);
 })();
 </script>
 </body>
