@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" rx="16" fill="#FEF3C7"/>
+  <rect x="155" y="75" width="90" height="130" rx="14" fill="#D97706" opacity="0.22" stroke="#92400E" stroke-width="4"/>
+  <path d="M145 75h110" stroke="#7C2D12" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="200" cy="145" r="22" fill="#7C2D12" opacity="0.75"/>
+  <text x="200" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#7C2D12">Fuba Drink</text>
+</svg>

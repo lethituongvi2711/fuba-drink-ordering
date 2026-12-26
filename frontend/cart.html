@@ -62,5 +62,29 @@
     </main>
 
     <script src="js/app.js"></script>
+<script>
+(function () {
+  const PLACEHOLDER = "assets/images/menu/placeholder-drink.svg";
+  const IMAGE_MAP_KEY = "fuba_drink_images_v1";
+  function getMap() {
+    try { return JSON.parse(localStorage.getItem(IMAGE_MAP_KEY) || "{}"); } catch { return {}; }
+  }
+  window.getFubaDrinkImage = function (item) {
+    const direct = item && (item.image || item.image_url || item.img);
+    if (direct && String(direct).trim()) return String(direct).trim();
+    const name = item && (item.name || item.title);
+    const map = getMap();
+    if (name && map[String(name).toLowerCase()]) return map[String(name).toLowerCase()];
+    return PLACEHOLDER;
+  };
+  document.addEventListener("error", function (e) {
+    const el = e.target;
+    if (el && el.tagName === "IMG" && !el.dataset.fubaFallback) {
+      el.dataset.fubaFallback = "1";
+      el.src = PLACEHOLDER;
+    }
+  }, true);
+})();
+</script>
 </body>
 </html>
