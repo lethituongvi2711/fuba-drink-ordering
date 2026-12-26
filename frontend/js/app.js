@@ -74,6 +74,16 @@ function normalizeDrink(drink) {
 async function initMenuPage() {
   const drinkGrid = document.getElementById("drink-grid");
   if (!drinkGrid) return;
+  drinkGrid.innerHTML = Array.from({ length: 6 }, (_, i) => `
+    <div class="bg-white rounded-2xl border border-amber-100 overflow-hidden" style="animation-delay:${i * 45}ms">
+      <div class="h-48 fuba-skeleton"></div>
+      <div class="p-5 space-y-3">
+        <div class="h-4 w-2/3 rounded fuba-skeleton"></div>
+        <div class="h-3 w-full rounded fuba-skeleton"></div>
+        <div class="h-9 w-full rounded-xl fuba-skeleton mt-4"></div>
+      </div>
+    </div>
+  `).join("");
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/drinks`);
@@ -131,7 +141,8 @@ function renderFilteredDrinks() {
     return;
   }
 
-  drinkGrid.innerHTML = filtered.map((drink) => {
+  drinkGrid.innerHTML = filtered.map((drink, idx) => {
+    const delay = Math.min(idx * 45, 270);
     const fallbackImg = "assets/images/menu/placeholder-drink.svg";
     const imgSrc =
       (drink.image || drink.image_url || drink.img || (typeof window.getFubaDrinkImage === "function" ? window.getFubaDrinkImage(drink) : fallbackImg));
@@ -139,16 +150,17 @@ function renderFilteredDrinks() {
     const safeCategory = String(drink.category || "");
     const safeDesc = String(drink.description || "");
     return `
-      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition flex flex-col justify-between">
+      <div class="group fuba-card bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden flex flex-col justify-between" style="animation-delay:${delay}ms">
         <div>
           <div class="h-48 bg-amber-100 overflow-hidden relative">
             <img
               src="${imgSrc}"
               alt="${safeName}"
               loading="lazy"
-              class="w-full h-full object-cover"
+              class="fuba-card-img w-full h-full object-cover"
               onerror="this.onerror=null;this.src='${fallbackImg}';"
             />
+            ${safeCategory ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-medium bg-white/90 text-amber-900 backdrop-blur-sm shadow-sm">${safeCategory}</span>` : ""}
           </div>
           <div class="p-5 pb-0">
             <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">${safeCategory}</span>
@@ -158,7 +170,7 @@ function renderFilteredDrinks() {
         </div>
         <div class="p-5 pt-4 flex justify-between items-center">
           <span class="text-amber-600 font-bold text-lg">${formatVND(drink.price)}</span>
-          <button onclick="handleAddToCart(${drink.id})" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
+          <button data-add-btn="${drink.id}" onclick="handleAddToCart(${drink.id})" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
             Chọn mua
           </button>
         </div>
@@ -178,6 +190,7 @@ function saveCart(cart) {
 }
 
 function handleAddToCart(drinkId) {
+  flashAddButton(drinkId);
   const drink = allDrinks.find((d) => d.id === drinkId);
   if (!drink) return;
 
@@ -224,8 +237,27 @@ function removeCartItem(drinkId) {
 function updateCartBadge() {
   const badge = document.getElementById("cart-count");
   if (!badge) return;
+  badge.classList.remove("fuba-badge-pop");
+  void badge.offsetWidth;
+  badge.classList.add("fuba-badge-pop");
   const totalQty = getCart().reduce((sum, item) => sum + item.quantity, 0);
   badge.textContent = totalQty;
+}
+
+function flashAddButton(drinkId) {
+  const btn = document.querySelector(`[data-add-btn="${drinkId}"]`);
+  if (!btn) return;
+  const prev = btn.dataset.prevLabel || btn.textContent;
+  btn.dataset.prevLabel = prev;
+  btn.textContent = "✓ Đã thêm";
+  btn.classList.remove("bg-amber-500", "hover:bg-amber-600");
+  btn.classList.add("bg-emerald-600");
+  clearTimeout(btn._fubaTimer);
+  btn._fubaTimer = setTimeout(() => {
+    btn.textContent = prev;
+    btn.classList.remove("bg-emerald-600");
+    btn.classList.add("bg-amber-500", "hover:bg-amber-600");
+  }, 800);
 }
 
 function showToast(message) {
