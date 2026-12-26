@@ -36,7 +36,6 @@
 | 25S1080042 | Đoàn Lý Tường Vy | Khung FastAPI & healthcheck (FUBA-5); API đặt/theo dõi đơn (FUBA-9); API danh mục & đồ uống (FUBA-23); CSDL & `seed_data.sql` (FUBA-30); giao diện in phiếu 58mm/80mm (FUBA-12) | #6, #10, #11, #13, #23 | 100 |
 | 25S1080047 | Lê Phạm Thanh Huyền | Kiến trúc 3-Tier (FUBA-3); đặc tả API & topping (FUBA-25); giao diện checkout, theo dõi đơn, lịch sử đơn & điều hướng (FUBA-31, FUBA-10) | #5, #9, #14, #17, #20, #21, #22, #24 | 100 |
 
-Ghi chú: Một số tiêu đề ticket Jira bị rút gọn ở cuối dòng trên ảnh chụp màn hình nên được giữ nguyên phần hiển thị thực tế; email commit và tỷ lệ đóng góp (%) cần nhóm xác nhận thống nhất qua PR trước khi nộp.
 
 ## Nhật ký chi tiết (Jira & GitHub)
 
@@ -45,11 +44,11 @@ Ghi chú: Một số tiêu đề ticket Jira bị rút gọn ở cuối dòng tr
 - GitHub (`main`): PR #33 (`992c28d` <- `59ea817`), PR #32 (`b665bae` <- `55746e5`), PR #31 (`e307072` <- `80bc223`), PR #30 (`811fe00`, gồm `b06ebd3`, `cbf4679`, `5330b59`), PR #27 (`099eaf3` <- `56af198`), PR #26 (`a46ac3b` <- `7431dda`), PR #25 (`5af40c8` <- `fc2d26e`), PR #16 (`3adbd93` <- `093c690`), PR #12 (`9dbba9a` <- `1835943`), PR #7 (`6f834ee` <- `3d6c4df`), PR #3 (`8b7a6f9` <- `88deacc`), PR #2 (`68fe350`).
 - Cập nhật gần nhất: Áp nền Ấm cam-kem (`#fuba-vibrant-bg`) cho 8 trang HTML trong `frontend/`, hoàn thiện `assets/home.css` qua PR #33 và dọn nhánh sau merge.
 
-### Nhi Phan Thị Yến (`phanthiyennhi896-stack`)
+### Phan Thị Yến Nhi (`phanthiyennhi896-stack`)
 - Jira (5/5): FUBA-4, FUBA-22, FUBA-29, FUBA-35, FUBA-36.
 - GitHub (`main`): PR #29 (`e539809`, `fix/assets-api-sync`), PR #28 (`822902b`, `feat/homepage-menu-images`).
 
-### Diệp Trương (`TruongDiep7`)
+### Trương Thị Ngọc Diệp (`TruongDiep7`)
 - Jira (6/6 - Done): FUBA-8, FUBA-2, FUBA-7, FUBA-27, FUBA-11, FUBA-32.
 - GitHub: PR #19 (merge `109314c`, commit `633e464`), PR #18 (`31eb394`), PR #15 (`28884cf`), PR #8 (`6e2f846`), PR #4 (`4050944`).
 
