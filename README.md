@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | 25S1080053 | Lê Thị Tường Vi | Quản lý Jira/backlog (FUBA-1, FUBA-6, FUBA-13, FUBA-14, FUBA-15, FUBA-16, FUBA-21, FUBA-24, FUBA-28); tích hợp API thực đơn & giỏ hàng; CRUD thực đơn; lưu đơn SQLite & voucher; đổi cổng API 5001; thiết kế lại trang chủ, ảnh món (Matcha Cookie Đá Xay), nền ấm toàn site & polish `home.css` | #3, #7, #12, #16, #25, #26, #27, #30, #31, #32, #33 | 100 |
 | 25S1080027 | Nhi Phan Thị Yến | Thiết kế ERD 6 bảng & script DB (FUBA-4, FUBA-22); xây dựng API `/drinks` & `POST /orders` (FUBA-29, FUBA-35, FUBA-36); đồng bộ assets/API và ảnh thực đơn trang chủ | #28, #29 | 100 |
-| 25S1080045 | Diệp Trương | Tùy chỉnh ly & giỏ hàng (FUBA-8); khởi tạo repo & nhánh (FUBA-2); tìm kiếm/lọc món (FUBA-7); bộ test case & đặc tả API (FUBA-27, FUBA-32); giao diện xử lý đơn tại quầy (FUBA-11) | #4, #8, #15, #18, #19 | 100 |
+| 25S1080045 | Trương Thị Ngọc Diệp | Tùy chỉnh ly & giỏ hàng (FUBA-8); khởi tạo repo & nhánh (FUBA-2); tìm kiếm/lọc món (FUBA-7); bộ test case & đặc tả API (FUBA-27, FUBA-32); giao diện xử lý đơn tại quầy (FUBA-11) | #4, #8, #15, #18, #19 | 100 |
 | 25S1080042 | Đoàn Lý Tường Vy | Khung FastAPI & healthcheck (FUBA-5); API đặt/theo dõi đơn (FUBA-9); API danh mục & đồ uống (FUBA-23); CSDL & `seed_data.sql` (FUBA-30); giao diện in phiếu 58mm/80mm (FUBA-12) | #6, #10, #11, #13, #23 | 100 |
 | 25S1080047 | Lê Phạm Thanh Huyền | Kiến trúc 3-Tier (FUBA-3); đặc tả API & topping (FUBA-25); giao diện checkout, theo dõi đơn, lịch sử đơn & điều hướng (FUBA-31, FUBA-10) | #5, #9, #14, #17, #20, #21, #22, #24 | 100 |
 
