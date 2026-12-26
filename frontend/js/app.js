@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:5001";
+const API_BASE_URL = "http://127.0.0.1:5000";
 const SHIPPING_FEE = 15000;
 
 const CATEGORY_MAP = {
@@ -65,6 +65,7 @@ function normalizeDrink(drink) {
     category: drink.category || catInfo.name,
     price: drink.price,
     icon: drink.icon || catInfo.icon,
+    image: drink.image || drink.image_url || drink.img || "",
     description: drink.description || "Thức uống pha chế tươi mới mỗi ngày tại Fuba Drink.",
   };
 }
@@ -130,24 +131,40 @@ function renderFilteredDrinks() {
     return;
   }
 
-  drinkGrid.innerHTML = filtered.map((drink) => `
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition flex flex-col justify-between">
-      <div>
-        <div class="h-48 bg-amber-100 flex items-center justify-center text-5xl">${drink.icon}</div>
-        <div class="p-5 pb-0">
-          <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">${drink.category}</span>
-          <h3 class="font-bold text-lg text-gray-900 mt-2">${drink.name}</h3>
-          <p class="text-gray-500 text-sm mt-1">${drink.description}</p>
+  drinkGrid.innerHTML = filtered.map((drink) => {
+    const fallbackImg = "assets/images/menu/placeholder-drink.svg";
+    const imgSrc =
+      (drink.image || drink.image_url || drink.img || (typeof window.getFubaDrinkImage === "function" ? window.getFubaDrinkImage(drink) : fallbackImg));
+    const safeName = String(drink.name || "Món nước").replace(/"/g, "&quot;");
+    const safeCategory = String(drink.category || "");
+    const safeDesc = String(drink.description || "");
+    return `
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="h-48 bg-amber-100 overflow-hidden relative">
+            <img
+              src="${imgSrc}"
+              alt="${safeName}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+            />
+          </div>
+          <div class="p-5 pb-0">
+            <span class="text-xs font-semibold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">${safeCategory}</span>
+            <h3 class="font-bold text-lg text-gray-900 mt-2">${drink.name || ""}</h3>
+            <p class="text-gray-500 text-sm mt-1">${safeDesc}</p>
+          </div>
+        </div>
+        <div class="p-5 pt-4 flex justify-between items-center">
+          <span class="text-amber-600 font-bold text-lg">${formatVND(drink.price)}</span>
+          <button onclick="handleAddToCart(${drink.id})" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
+            Chọn mua
+          </button>
         </div>
       </div>
-      <div class="p-5 pt-4 flex justify-between items-center">
-        <span class="text-amber-600 font-bold text-lg">${formatVND(drink.price)}</span>
-        <button onclick="handleAddToCart(${drink.id})" class="bg-amber-500 hover:bg-amber-600 active:scale-95 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-sm">
-          Chọn mua
-        </button>
-      </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
 
 // ================= 2. LOGIC GIỎ HÀNG (localStorage) =================
