@@ -9,6 +9,51 @@
     <style>
         body { font-family: 'Quicksand', sans-serif; background-color: #FDFBF7; }
     </style>
+<style id="fuba-menu-polish">
+  @keyframes fubaFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fuba-card {
+    animation: fubaFadeUp 0.35s ease-out both;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+  .fuba-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(180, 83, 9, 0.22);
+    border-color: rgba(251, 146, 60, 0.45);
+  }
+  .fuba-card-img {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .group:hover .fuba-card-img,
+  .fuba-card:hover .fuba-card-img {
+    transform: scale(1.06);
+  }
+  @keyframes fubaShimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+  .fuba-skeleton {
+    background: linear-gradient(90deg, #fef3c7 25%, #fffbeb 50%, #fef3c7 75%);
+    background-size: 200% 100%;
+    animation: fubaShimmer 1.2s infinite;
+  }
+  @keyframes fubaBadgePop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.28); }
+    100% { transform: scale(1); }
+  }
+  .fuba-badge-pop {
+    animation: fubaBadgePop 0.32s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fuba-card, .fuba-card-img, .fuba-skeleton, .fuba-badge-pop {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 </head>
 <body class="text-gray-800">
 

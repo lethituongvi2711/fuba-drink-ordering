@@ -5,6 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fuba Drink Ordering — Trang chủ</title>
   <link rel="stylesheet" href="assets/home.css" />
+<style id="fuba-home-polish">
+  @keyframes fubaHomeRise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fuba-home-card {
+    animation: fubaHomeRise 0.4s ease-out both;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  }
+  .fuba-home-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 30px -14px rgba(180, 83, 9, 0.26);
+    border-color: rgba(251, 146, 60, 0.5);
+  }
+  .fuba-home-img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fuba-home-card:hover .fuba-home-img {
+    transform: scale(1.07);
+  }
+  .fuba-cta-btn {
+    transition: transform 0.18s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .fuba-cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -8px rgba(217, 119, 6, 0.55);
+  }
+  .fuba-cta-btn:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fuba-home-card, .fuba-home-img, .fuba-cta-btn {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
 </head>
 <body>
   <div class="container">
@@ -28,8 +65,8 @@
           Trà sữa trân châu, cà phê sữa đá Sài Gòn, trà đào cam sả và đá xay mát lạnh.
           Đặt món nhanh, theo dõi trạng thái trực tiếp và quản lý thực đơn gọn nhẹ.
         </p>
-        <a class="btn btn-primary" href="menu.html">Khám phá thực đơn</a>
-        <a class="btn btn-outline" href="order-status.html">Theo dõi đơn</a>
+        <a class="btn btn-primary fuba-cta-btn" href="menu.html">Khám phá thực đơn</a>
+        <a class="btn btn-outline fuba-cta-btn" href="order-status.html">Theo dõi đơn</a>
       </div>
       <div class="hero-card">
         <img
@@ -48,29 +85,29 @@
     <section class="section">
       <h2 class="section-title">Món nổi bật</h2>
       <div class="grid-4">
-        <article class="card">
-          <img class="thumb" src="assets/images/menu/tra-sua-tran-chau.jpg" alt="Trà Sữa Trân Châu Hoàng Gia" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+        <article class="card fuba-home-card">
+          <img class="thumb fuba-home-img" src="assets/images/menu/tra-sua-tran-chau.jpg" alt="Trà Sữa Trân Châu Hoàng Gia" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
           <div class="card-body">
             <p class="card-title">Trà Sữa Trân Châu Hoàng Gia</p>
             <p class="card-meta">Trà sữa • 35.000đ</p>
           </div>
         </article>
-        <article class="card">
-          <img class="thumb" src="assets/images/menu/ca-phe-sua-da.jpg" alt="Cà Phê Sữa Đá Sài Gòn" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+        <article class="card fuba-home-card">
+          <img class="thumb fuba-home-img" src="assets/images/menu/ca-phe-sua-da.jpg" alt="Cà Phê Sữa Đá Sài Gòn" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
           <div class="card-body">
             <p class="card-title">Cà Phê Sữa Đá Sài Gòn</p>
             <p class="card-meta">Cà phê • 25.000đ</p>
           </div>
         </article>
-        <article class="card">
-          <img class="thumb" src="assets/images/menu/tra-dao-cam-sa.jpg" alt="Trà Đào Cam Sả" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+        <article class="card fuba-home-card">
+          <img class="thumb fuba-home-img" src="assets/images/menu/tra-dao-cam-sa.jpg" alt="Trà Đào Cam Sả" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
           <div class="card-body">
             <p class="card-title">Trà Đào Cam Sả</p>
             <p class="card-meta">Trà trái cây • 32.000đ</p>
           </div>
         </article>
-        <article class="card">
-          <img class="thumb" src="assets/images/menu/matcha-cookie.jpg" alt="Matcha Cookie Đá Xay" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+        <article class="card fuba-home-card">
+          <img class="thumb fuba-home-img" src="assets/images/menu/matcha-da-xay.jpg" alt="Matcha Cookie Đá Xay" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
           <div class="card-body">
             <p class="card-title">Matcha Cookie Đá Xay</p>
             <p class="card-meta">Đá xay • 40.000đ</p>
@@ -82,13 +119,13 @@
     <section class="section">
       <h2 class="section-title">Lối tắt màn hình (Demo / Kiểm thử)</h2>
       <div class="grid-hub">
-        <a class="hub-link" href="menu.html"><strong>Thực đơn (menu.html)</strong><span>Xem món và thêm vào giỏ hàng</span></a>
-        <a class="hub-link" href="cart.html"><strong>Giỏ hàng (cart.html)</strong><span>Chỉnh số lượng và tạm tính</span></a>
-        <a class="hub-link" href="checkout.html"><strong>Thanh toán (checkout.html)</strong><span>Tạo đơn hàng &amp; áp dụng voucher</span></a>
-        <a class="hub-link" href="order-status.html"><strong>Trạng thái đơn (order-status.html)</strong><span>Theo dõi tiến trình đơn theo ID</span></a>
-        <a class="hub-link" href="order-history.html"><strong>Lịch sử đơn (order-history.html)</strong><span>Danh sách đơn đã đặt</span></a>
-        <a class="hub-link" href="counter-orders.html"><strong>Quầy xử lý (counter-orders.html)</strong><span>Vận hành và cập nhật đơn tại quầy</span></a>
-        <a class="hub-link" href="admin-menu.html"><strong>Quản trị món (admin-menu.html)</strong><span>Quản lý danh mục và thực đơn</span></a>
+        <a class="hub-link fuba-home-card" href="menu.html"><strong>Thực đơn (menu.html)</strong><span>Xem món và thêm vào giỏ hàng</span></a>
+        <a class="hub-link fuba-home-card" href="cart.html"><strong>Giỏ hàng (cart.html)</strong><span>Chỉnh số lượng và tạm tính</span></a>
+        <a class="hub-link fuba-home-card" href="checkout.html"><strong>Thanh toán (checkout.html)</strong><span>Tạo đơn hàng &amp; áp dụng voucher</span></a>
+        <a class="hub-link fuba-home-card" href="order-status.html"><strong>Trạng thái đơn (order-status.html)</strong><span>Theo dõi tiến trình đơn theo ID</span></a>
+        <a class="hub-link fuba-home-card" href="order-history.html"><strong>Lịch sử đơn (order-history.html)</strong><span>Danh sách đơn đã đặt</span></a>
+        <a class="hub-link fuba-home-card" href="counter-orders.html"><strong>Quầy xử lý (counter-orders.html)</strong><span>Vận hành và cập nhật đơn tại quầy</span></a>
+        <a class="hub-link fuba-home-card" href="admin-menu.html"><strong>Quản trị món (admin-menu.html)</strong><span>Quản lý danh mục và thực đơn</span></a>
       </div>
     </section>
   </div>
