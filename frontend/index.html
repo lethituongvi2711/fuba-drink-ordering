@@ -3,100 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fuba Drink Ordering — Hub</title>
-  <style>
-    :root {
-      --bg: #faf6f0;
-      --card: #ffffff;
-      --text: #2b241f;
-      --muted: #6e6259;
-      --accent: #d97742;
-      --border: #eadfd3;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 36px 20px;
-    }
-    .wrap {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
-    }
-    p {
-      margin: 0 0 24px;
-      color: var(--muted);
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    a.card {
-      display: block;
-      text-decoration: none;
-      color: inherit;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    a.card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-    .title {
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 4px;
-    }
-    .desc {
-      font-size: 13px;
-      color: var(--muted);
-    }
-  </style>
+  <title>Fuba Drink Ordering — Trang chủ</title>
+  <link rel="stylesheet" href="assets/home.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>Fuba Drink Ordering</h1>
-    <p>Chọn nhanh màn hình cần kiểm tra (cần bật sẵn menu_api :5000 và order_api :5001).</p>
-    <div class="grid">
-      <a class="card" href="./menu.html">
-        <div class="title">Thực đơn (menu.html)</div>
-        <div class="desc">Xem món và thêm vào giỏ hàng</div>
-      </a>
-      <a class="card" href="./cart.html">
-        <div class="title">Giỏ hàng (cart.html)</div>
-        <div class="desc">Chỉnh số lượng và tạm tính</div>
-      </a>
-      <a class="card" href="./checkout.html">
-        <div class="title">Thanh toán (checkout.html)</div>
-        <div class="desc">Tạo đơn hàng mới</div>
-      </a>
-      <a class="card" href="./order-status.html">
-        <div class="title">Trạng thái đơn (order-status.html)</div>
-        <div class="desc">Theo dõi tiến trình đơn theo ID</div>
-      </a>
-      <a class="card" href="./order-history.html">
-        <div class="title">Lịch sử đơn (order-history.html)</div>
-        <div class="desc">Danh sách đơn đã đặt</div>
-      </a>
-      <a class="card" href="./counter-orders.html">
-        <div class="title">Quầy xử lý (counter-orders.html)</div>
-        <div class="desc">Vận hành và cập nhật đơn tại quầy</div>
-      </a>
-      <a class="card" href="./admin-menu.html">
-        <div class="title">Quản trị món (admin-menu.html)</div>
-        <div class="desc">Quản lý danh mục và thực đơn</div>
-      </a>
-    </div>
+  <div class="container">
+    <header class="nav">
+      <a class="brand" href="index.html">Fuba Drink</a>
+      <nav class="nav-links">
+        <a href="menu.html">Thực đơn</a>
+        <a href="order-status.html">Theo dõi đơn</a>
+        <a href="order-history.html">Lịch sử</a>
+        <a href="counter-orders.html">Quầy xử lý</a>
+        <a href="admin-menu.html">Quản trị</a>
+        <a class="nav-cart" href="cart.html">Giỏ hàng</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="badge">Ưu đãi hôm nay: Nhập mã FUBA10 khi thanh toán</span>
+        <h1>Pha chuẩn vị Fuba — Giao nhanh trong ngày</h1>
+        <p class="lead">
+          Trà sữa trân châu, cà phê sữa đá Sài Gòn, trà đào cam sả và đá xay mát lạnh.
+          Đặt món nhanh, theo dõi trạng thái trực tiếp và quản lý thực đơn gọn nhẹ.
+        </p>
+        <a class="btn btn-primary" href="menu.html">Khám phá thực đơn</a>
+        <a class="btn btn-outline" href="order-status.html">Theo dõi đơn</a>
+      </div>
+      <div class="hero-card">
+        <img
+          class="thumb"
+          src="assets/images/menu/tra-sua-tran-chau.jpg"
+          alt="Fuba Drink Signature"
+          onerror="this.src='assets/images/menu/placeholder-drink.svg'"
+        />
+        <div class="card-body">
+          <p class="card-title">Combo Signature Fuba</p>
+          <p class="card-meta">Áp dụng mã FUBA10 tại trang Thanh toán (cổng 5001).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Món nổi bật</h2>
+      <div class="grid-4">
+        <article class="card">
+          <img class="thumb" src="assets/images/menu/tra-sua-tran-chau.jpg" alt="Trà Sữa Trân Châu Hoàng Gia" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+          <div class="card-body">
+            <p class="card-title">Trà Sữa Trân Châu Hoàng Gia</p>
+            <p class="card-meta">Trà sữa • 35.000đ</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="thumb" src="assets/images/menu/ca-phe-sua-da.jpg" alt="Cà Phê Sữa Đá Sài Gòn" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+          <div class="card-body">
+            <p class="card-title">Cà Phê Sữa Đá Sài Gòn</p>
+            <p class="card-meta">Cà phê • 25.000đ</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="thumb" src="assets/images/menu/tra-dao-cam-sa.jpg" alt="Trà Đào Cam Sả" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+          <div class="card-body">
+            <p class="card-title">Trà Đào Cam Sả</p>
+            <p class="card-meta">Trà trái cây • 32.000đ</p>
+          </div>
+        </article>
+        <article class="card">
+          <img class="thumb" src="assets/images/menu/matcha-cookie.jpg" alt="Matcha Cookie Đá Xay" onerror="this.src='assets/images/menu/placeholder-drink.svg'" />
+          <div class="card-body">
+            <p class="card-title">Matcha Cookie Đá Xay</p>
+            <p class="card-meta">Đá xay • 40.000đ</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Lối tắt màn hình (Demo / Kiểm thử)</h2>
+      <div class="grid-hub">
+        <a class="hub-link" href="menu.html"><strong>Thực đơn (menu.html)</strong><span>Xem món và thêm vào giỏ hàng</span></a>
+        <a class="hub-link" href="cart.html"><strong>Giỏ hàng (cart.html)</strong><span>Chỉnh số lượng và tạm tính</span></a>
+        <a class="hub-link" href="checkout.html"><strong>Thanh toán (checkout.html)</strong><span>Tạo đơn hàng &amp; áp dụng voucher</span></a>
+        <a class="hub-link" href="order-status.html"><strong>Trạng thái đơn (order-status.html)</strong><span>Theo dõi tiến trình đơn theo ID</span></a>
+        <a class="hub-link" href="order-history.html"><strong>Lịch sử đơn (order-history.html)</strong><span>Danh sách đơn đã đặt</span></a>
+        <a class="hub-link" href="counter-orders.html"><strong>Quầy xử lý (counter-orders.html)</strong><span>Vận hành và cập nhật đơn tại quầy</span></a>
+        <a class="hub-link" href="admin-menu.html"><strong>Quản trị món (admin-menu.html)</strong><span>Quản lý danh mục và thực đơn</span></a>
+      </div>
+    </section>
   </div>
 </body>
 </html>

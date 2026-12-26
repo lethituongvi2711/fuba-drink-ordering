@@ -22,7 +22,12 @@
     <select id="category_id" required></select>
     <button type="submit" id="submit-btn">Thêm món</button>
     <button type="button" id="cancel-btn" style="display:none;">Hủy sửa</button>
-  </form>
+      <div style="width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;">
+        <input type="text" id="imageUrl" placeholder="URL hoặc đường dẫn ảnh (VD: assets/images/menu/tra-sua-tran-chau.jpg)" style="flex:1;min-width:240px;" />
+        <input type="file" id="imageFile" accept="image/*" />
+        <img id="previewImg" src="assets/images/menu/placeholder-drink.svg" alt="Xem trước" style="width:84px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #ddd;" />
+      </div>
+    </form>
 
   <table>
     <thead>
@@ -30,7 +35,8 @@
         <th>ID</th>
         <th>Tên món</th>
         <th>Giá</th>
-        <th>Danh mục</th>
+        <th>Ảnh</th>
+          <th>Danh mục</th>
         <th>Thao tác</th>
       </tr>
     </thead>
@@ -49,6 +55,46 @@
     const cancelBtn = document.getElementById("cancel-btn");
 
     let categoryMap = {};
+      const PLACEHOLDER_IMG = "assets/images/menu/placeholder-drink.svg";
+      const IMAGE_MAP_KEY = "fuba_drink_images_v1";
+      const previewImg = document.getElementById("previewImg");
+      const imageUrlInput = document.getElementById("imageUrl");
+      const imageFileInput = document.getElementById("imageFile");
+      let currentObjectUrl = null;
+      let pendingDataUrl = "";
+
+      function loadImageMap() {
+        try { return JSON.parse(localStorage.getItem(IMAGE_MAP_KEY) || "{}"); } catch { return {}; }
+      }
+      function saveImageMap(map) {
+        try { localStorage.setItem(IMAGE_MAP_KEY, JSON.stringify(map)); } catch {}
+      }
+      function getAdminDrinkImage(d) {
+        const map = loadImageMap();
+        return (d && (d.image_url || d.image)) || map[(d.name || "").toLowerCase()] || PLACEHOLDER_IMG;
+      }
+
+      imageFileInput.addEventListener("change", () => {
+        const file = imageFileInput.files && imageFileInput.files[0];
+        if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+        pendingDataUrl = "";
+        if (!file) {
+          previewImg.src = imageUrlInput.value.trim() || PLACEHOLDER_IMG;
+          return;
+        }
+        currentObjectUrl = URL.createObjectURL(file);
+        previewImg.src = currentObjectUrl;
+        const reader = new FileReader();
+        reader.onload = () => { pendingDataUrl = String(reader.result || ""); };
+        reader.readAsDataURL(file);
+      });
+
+      imageUrlInput.addEventListener("input", () => {
+        pendingDataUrl = "";
+        previewImg.src = imageUrlInput.value.trim() || PLACEHOLDER_IMG;
+      });
+      previewImg.addEventListener("error", () => { previewImg.src = PLACEHOLDER_IMG; });
+
 
     async function loadCategories() {
       const res = await fetch(`${BASE}/categories`);
@@ -63,7 +109,8 @@
       tbody.innerHTML = drinks.map(d => `
         <tr>
           <td>${d.id}</td>
-          <td>${d.name}</td>
+          <td><img src="${getAdminDrinkImage(d)}" alt="${d.name}" onerror="this.src='assets/images/menu/placeholder-drink.svg'" style="width:56px;height:42px;object-fit:cover;border-radius:6px;" /></td>
+            <td>${d.name}</td>
           <td>${Number(d.price).toLocaleString("vi-VN")}đ</td>
           <td>${categoryMap[d.category_id] || d.category_id}</td>
           <td>
@@ -107,9 +154,18 @@
         body: JSON.stringify(payload)
       });
       if (res.ok) {
-        cancelBtn.onclick();
-        await loadDrinks();
-      } else {
+          const map = loadImageMap();
+          const chosen = pendingDataUrl || imageUrlInput.value.trim();
+          if (chosen && payload.name) {
+            map[payload.name.toLowerCase()] = chosen;
+            saveImageMap(map);
+          }
+          pendingDataUrl = "";
+          imageUrlInput.value = "";
+          if (previewImg) previewImg.src = PLACEHOLDER_IMG;
+          cancelBtn.onclick();
+          await loadDrinks();
+        } else {
         alert("Lỗi khi lưu món");
       }
     };
