@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:5000";
+const API_BASE_URL = "http://127.0.0.1:5001";
 const SHIPPING_FEE = 15000;
 
 const CATEGORY_MAP = {
@@ -10,42 +10,13 @@ const CATEGORY_MAP = {
 
 // Dữ liệu dự phòng chuẩn theo schema của Backend (chạy mượt ngay cả khi chưa bật Flask)
 const FALLBACK_DRINKS = [
-  {
-    id: 1,
-    name: "Trà Sữa Trân Châu Hoàng Gia",
-    category_id: 1,
-    category: "Trà sữa",
-    price: 35000,
-    icon: "🧋",
-    description: "Trà đen đậm vị kết hợp sữa tươi và trân châu dai giòn.",
-  },
-  {
-    id: 2,
-    name: "Cà Phê Sữa Đá Sài Gòn",
-    category_id: 3,
-    category: "Cà phê",
-    price: 25000,
-    icon: "☕",
-    description: "Cà phê phin truyền thống thơm lừng hòa quyện sữa đặc ngọt ngào.",
-  },
-  {
-    id: 3,
-    name: "Trà Đào Cam Sả",
-    category_id: 2,
-    category: "Trà trái cây",
-    price: 32000,
-    icon: "🍑",
-    description: "Trà thanh mát kết hợp đào miếng giòn tan và hương sả dễ chịu.",
-  },
-  {
-    id: 4,
-    name: "Matcha Cookie Đá Xay",
-    category_id: 4,
-    category: "Đá xay",
-    price: 40000,
-    icon: "🍧",
-    description: "Bột matcha Nhật Bản nguyên chất xay mịn cùng bánh quy thơm béo.",
-  },
+  { id: 1, name: "Trà Sữa Trân Châu Hoàng Gia", category: "Trà sữa", price: 35000, description: "Trà đen đậm vị kết hợp sữa tươi và trân châu dai giòn.", image: "assets/images/menu/tra-sua-tran-chau.jpg" },
+  { id: 2, name: "Cà Phê Sữa Đá Sài Gòn", category: "Cà phê", price: 25000, description: "Cà phê phin truyền thống thơm lừng hòa quyện sữa đặc ngọt ngào.", image: "assets/images/menu/ca-phe-sua-da.jpg" },
+  { id: 3, name: "Trà Đào Cam Sả", category: "Trà trái cây", price: 32000, description: "Trà thanh mát kết hợp đào miếng giòn tan và hương sả dễ chịu.", image: "assets/images/menu/tra-dao-cam-sa.jpg" },
+  { id: 4, name: "Matcha Cookie Đá Xay", category: "Đá xay", price: 40000, description: "Bột matcha Nhật Bản nguyên chất xay mịn cùng bánh quy thơm béo.", image: "assets/images/menu/matcha-da-xay.jpg" },
+  { id: 5, name: "Cà Phê Muối", category: "Cà phê", price: 29000, description: "Cà phê đậm đà phủ lớp kem muối béo mặn hài hòa.", image: "assets/images/menu/ca-phe-muoi.jpg" },
+  { id: 6, name: "Trà Vải Hạt Chia", category: "Trà trái cây", price: 34000, description: "Trà thanh mát cùng vải tươi giòn ngọt và hạt chia.", image: "assets/images/menu/tra-vai-hat-chia.jpg" },
+  { id: 7, name: "Bánh Croissant", category: "Bánh ngọt", price: 28000, description: "Bánh ngàn lớp giòn rụm bên ngoài, mềm thơm bơ sữa bên trong.", image: "assets/images/menu/banh-croissant.jpg" }
 ];
 
 let allDrinks = [];
