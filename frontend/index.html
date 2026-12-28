@@ -75,6 +75,128 @@
   }
 </style>
 
+<style id="fuba-editorial-home">
+  :root {
+    --fuba-ink: #1f1712;
+    --fuba-muted: #6b5b4f;
+    --fuba-accent: #d97706;
+    --fuba-accent-deep: #b45309;
+    --fuba-surface: rgba(255, 255, 255, 0.88);
+    --fuba-border: rgba(120, 53, 15, 0.12);
+  }
+
+  /* Làm nền dịu lại để card nổi bật, không bị vàng bệt */
+  body {
+    color: var(--fuba-ink);
+    background-color: #fcfaf6 !important;
+    background-image:
+      radial-gradient(circle at 10% 8%, rgba(251, 146, 60, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 92% 18%, rgba(253, 224, 71, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 80% 92%, rgba(217, 119, 6, 0.12) 0%, transparent 45%),
+      linear-gradient(180deg, #fffdf9 0%, #fbf6ee 100%) !important;
+  }
+
+  body::before {
+    opacity: 0.45 !important;
+  }
+
+  /* Header kính mờ cố định nhẹ */
+  header, .topbar, .navbar, nav {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Hero cân đối hơn */
+  .hero, .hero-section {
+    gap: 28px;
+    align-items: center;
+  }
+
+  .hero h1, h1 {
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: var(--fuba-ink);
+  }
+
+  /* Thẻ Combo Signature có chiều sâu */
+  .hero-card, .combo-card, .featured-box {
+    background: var(--fuba-surface) !important;
+    border: 1px solid var(--fuba-border) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 18px 40px -22px rgba(69, 26, 3, 0.28) !important;
+    overflow: hidden;
+  }
+
+  /* Grid món nổi bật */
+  .card.fuba-home-card {
+    background: var(--fuba-surface) !important;
+    border: 1px solid var(--fuba-border) !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -18px rgba(69, 26, 3, 0.25);
+  }
+
+  .card.fuba-home-card .thumb {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    width: 100%;
+    display: block;
+  }
+
+  .card.fuba-home-card .card-body {
+    padding: 14px 16px 16px;
+  }
+
+  .card.fuba-home-card .card-title {
+    font-weight: 700;
+    color: var(--fuba-ink);
+    margin-bottom: 4px;
+  }
+
+  .card.fuba-home-card .card-meta {
+    color: var(--fuba-muted);
+    font-size: 0.9rem;
+  }
+
+  /* Lối tắt màn hình gọn, đồng bộ như thẻ điều hướng */
+  .hub-link.fuba-home-card {
+    background: var(--fuba-surface) !important;
+    border: 1px solid var(--fuba-border) !important;
+    border-radius: 14px !important;
+    padding: 14px 16px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .hub-link.fuba-home-card strong {
+    color: var(--fuba-ink);
+    font-size: 0.98rem;
+  }
+
+  .hub-link.fuba-home-card span {
+    color: var(--fuba-muted);
+    font-size: 0.86rem;
+  }
+
+  /* Nút CTA sắc nét */
+  .btn.btn-primary.fuba-cta-btn {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 18px -8px rgba(217, 119, 6, 0.65);
+  }
+
+  .btn.btn-outline.fuba-cta-btn {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(120, 53, 15, 0.22);
+    color: var(--fuba-ink);
+    font-weight: 600;
+  }
+</style>
+
 </head>
 <body>
   <div class="container">
